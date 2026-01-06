@@ -1,0 +1,4 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<session version="1.0">
+<refactoring comment="Copy element &apos;Product.java&apos; to &apos;order/src/main/java/com.shoppingcart.order.model&apos;&#x0D;&#x0A;- Original project: &apos;product&apos;&#x0D;&#x0A;- Destination element: &apos;order/src/main/java/com.shoppingcart.order.model&apos;&#x0D;&#x0A;- Original element: &apos;com.shoppingcart.product.model.Product.java&apos;" description="Copy compilation unit" destination="=order/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.shoppingcart.order.model" element1="/src\/main\/java=/optional=/true=/=/maven.pomderived=/true=/&lt;com.shoppingcart.product.model{Product.java" files="0" flags="589830" folders="0" id="org.eclipse.jdt.ui.copy" policy="org.eclipse.jdt.ui.copyResources" stamp="1706466181997" units="1" version="1.0"/>
+</session>

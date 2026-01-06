@@ -1,0 +1,39 @@
+<div class="container mt-5">
+    <div class="row">
+        <div class="col-6 mb-5" >
+            <div class="card image-container p-3">
+                <img [src]="product.productImages[selectedProductIndex].url" class="product-zoom-image" >
+
+            </div>
+
+        </div>
+        <div class="col-6">
+            <div class="product-information">
+                <div>
+                   <h2> {{product.productName}}</h2>
+                </div>
+                <div style="margin-top: -7px;">
+                    <b><i> {{product.productCategory}}</i></b>
+                 </div>
+                <div>
+                    <i> {{product.productDescription}}</i>
+                 </div>
+                <div class="mt-3">
+                    <b>Price: Rs.{{product.productPrice}}</b>
+                </div>
+                <div class="mt-3 text-center">
+                    <button mat-raised-button color="warn" style="width: 200px; margin-right: 5px;" (click)="buyProduct(product.productId)">Buy Now</button>
+                    <button mat-raised-button color="lightgrey" style="width: 200px; margin-left: 5px;" (click)="addToCart(product.productId)">Add to Cart</button>
+
+                </div>
+                <div class="mt-5">
+                <mat-grid-list cols="3" rowHeight="1:1" gutterSize="10" >
+                    <mat-grid-tile *ngFor="let file of product.productImages; let i= index; " (click)="changeIndex(i)"style="border: 1px solid lightgrey; cursor: pointer;">
+                    <img [src]="file.url" width="150px" height="150px">
+                    </mat-grid-tile>
+                  </mat-grid-list>
+                  </div>
+            </div>
+        </div>
+    </div>
+</div>

@@ -1,0 +1,72 @@
+import { HttpErrorResponse } from '@angular/common/http';
+import { Component, OnInit } from '@angular/core';
+import { Router } from '@angular/router';
+import { map } from 'rxjs';
+import { Product } from '../_model/product.model';
+import { ImageProcessingService } from '../_services/image-processing.service';
+import { ProductService } from '../_services/product.service';
+import { FileHandle } from '../_model/file_handle.model';
+
+
+@Component({
+  selector: 'app-home',
+  templateUrl: './home.component.html',
+  styleUrls: ['./home.component.css']
+})
+export class HomeComponent implements OnInit {
+
+  productDetails:Product[]=[];
+
+  constructor(private productService: ProductService,
+    private imageProcessingService: ImageProcessingService,
+    private router:Router) { }
+
+  ngOnInit(): void {
+    this.getAllProducts();
+  }
+
+  public getAllProducts(){
+    this.productService.getAllProducts()
+    .pipe(
+      map((x:Product[], i) => x.map((product:Product)=> this.imageProcessingService.createImages(product)))
+    )
+    .subscribe(
+      (response:Product[])=>{
+        this.productDetails= response;
+        console.log(response);
+      },
+      (error:HttpErrorResponse)=>{
+        // console.log(error);
+      }
+    );
+  }
+
+  // public getAllProducts(){
+  //   this.productService.getAllProducts()
+  //   .subscribe(
+  //     (response)=>{
+  //       // console.log(response);
+  //       response.forEach(element=> {
+  //         element.images.forEach(i=>{
+  //           i='data:image/jpeg;base64,'+ i;
+            
+  //           element.productImages=[];
+  //           element.productImages.push(i);
+  //         });
+  //         this.productDetails.push(element);
+  //         console.log(element);
+  //       });
+  //       // this.productDetails= response;
+  //     },
+  //     (error:HttpErrorResponse)=>{
+  //       console.log(error);
+  //     }
+  //   );
+  // }
+
+
+  showProductDetails(productId){
+    this.router.navigate(['/productViewDetails',{productId: productId}]);
+  }
+
+}

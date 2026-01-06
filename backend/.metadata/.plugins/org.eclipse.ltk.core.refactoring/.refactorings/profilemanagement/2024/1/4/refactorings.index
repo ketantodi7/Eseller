@@ -1,0 +1,5 @@
+1705989076207	Rename package 'com.youtube.jwt'
+1705989118746	Rename type 'JwtApplication'
+1705991962659	Rename field 'userName'
+1705992036293	Rename local variable 'username'
+1705992796541	Rename method 'getUsernameFromToken'

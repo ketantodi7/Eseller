@@ -1,0 +1,6 @@
+1704179164211	Delete element
+1704257130397	Delete element
+1704257167546	Rename package 'com.example.shoppingcart.cart'
+1704258415776	Rename type 'CartService'
+1704258657286	Encapsulate field 'customerId'
+1704344708632	Encapsulate field 'listOfProducts'
