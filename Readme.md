@@ -95,7 +95,17 @@ spring.datasource.password=your_mysql_password
 spring.data.mongodb.uri=mongodb://localhost:27017/eseller
 ```
 
-4. Start each backend service one by one
+#### 4. Start each backend service one by one
+```bash
+Eg - (C:\Users\<your-username>\Desktop\<your-folder-name>\ECommerce_Spring\backend\EurekaNamingServer\EurekaNamingServer>)
+
+# Use this command in each Microservices
+./mvnw spring-boot:run
+
+or 
+
+use the run button in your IDE
+```
 
 - ✔️ Databases and tables are auto-created using JPA/Hibernate at runtime.
 
@@ -103,23 +113,23 @@ spring.data.mongodb.uri=mongodb://localhost:27017/eseller
 
 ## 🔹 Frontend (Angular)
 
-#### 2. Navigate to frontend folder:
+#### 1. Navigate to frontend folder:
 ```bash
 cd frontend
 cd infiniti-app
 ```
 
-#### 3. 🔧 Install dependencies:
+#### 2. 🔧 Install dependencies:
 ```bash
 npm install
 ```
 
-#### 5. Start Angular server:
+#### 3. Start Angular server:
 ```bash
 ng serve --open
 ```
 
-#### 6. Open browser:
+#### 4. Open browser:
 ```bash
 http://localhost:4200
 ```
@@ -168,3 +178,31 @@ http://localhost:4200
 - MySQL
 
 - MongoDB
+
+# 🛠️ Troubleshoot
+
+1. 🔹 **Issue 1: UnsupportedClassVersionError**
+
+Example:
+```bash
+class file version 69.0, this version of the Java Runtime only recognizes up to 65.0
+
+```
+**Fix:**
+```bash
+# Go to the root folder of the Microservices (Do this for All Microservices)
+Eg - PS C:\Users\<your-username>\Desktop\<your-folder-name>\ECommerce_Spring\backend\EurekaNamingServer\EurekaNamingServer>           
+
+# Clean old compiled classes
+./mvnw clean
+
+# Rebuild using Java 21
+./mvnw package
+
+# Now Run
+./mvnw spring-boot:run
+(or using the run Button in your IDE) 
+
+
+```
+
